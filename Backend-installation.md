@@ -1,5 +1,7 @@
 As this project is a demo of front-end frameworks, I used Wordpress REST API as backend of this project. This is an open-source CMS(Content Management System). For generally personal purpose, it is used as a blog.
 
+**Warning:** Since you should install plugins and set up data manually, and these have no relation ship with the frontend project, I strongly recommend using api powered by ipangbo.cn. If you want to run the backend on your local machine, please follow these steps:
+
 ## Install with Docker
 
 Please install [Docker](https://www.docker.com/products/docker-desktop/) first.
