@@ -121,4 +121,4 @@ Now, you can add some posts or pages in the dashboard to prepare for testing the
 
 ## What to do next
 
-This is just the backend of this project. Please follow the frontend installation instruction to review the usage of the frontend framework.
+This is just the backend of this project. Please follow the [frontend installation instruction](https://github.com/UOA-CS732-SE750-Students-2023/cs732-se75-assignment-ipangbo/wiki/Frontend-Installation) to review the usage of the frontend framework.
