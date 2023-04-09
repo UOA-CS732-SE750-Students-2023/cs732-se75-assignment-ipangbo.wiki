@@ -1,6 +1,6 @@
 As this project is a demo of front-end frameworks, I used WordPress REST API as the backend of this project. This is an open-source CMS(Content Management System). For general personal purposes, it is used as a blog.
 
-**Warning:** Since you should install plugins and set up data manually, which have no relationship with the frontend project, I strongly recommend using API powered by ipangbo.cn. If you want to run the backend on your local machine, please follow these steps:
+**Warning:** Since you should install plugins and set up data manually, which is complicated and has no relationship with the frontend project, I strongly recommend using API powered by ipangbo.cn. If you want to run the backend on your local machine, please follow these steps:
 
 ## Install with Docker
 
@@ -19,6 +19,47 @@ docker run --name wp --env=WORDPRESS_DB_HOST=wpdb:3306 --env=WORDPRESS_DB_USER=w
 It will run a WordPress container and its database container dependency in a virtual network.
 
 ## Initial config
+
+### Database
+
+As we have configured in the `docker run` command, the host and port of this database are `localhost:33306`, the username is `wordpress`, and the password is `123456`. You can connect this database with any management software you like, such as `MySQL Workbench`, `Navicat`, and `DataGrip`, even the terminal of this container. Then run the SQL script below to insert all the essential data: [wpdb.sql](https://github.com/UOA-CS732-SE750-Students-2023/cs732-se75-assignment-ipangbo/blob/main/doc/wpdb.sql)
+
+Or, you can copy this file to the container by `docker cp` command and then restore it using this command:
+
+```bash
+mysql -u [username] -p[password] [database_name] < [backup_file]
+```
+
+For example:
+
+```bash
+docker cp ~/Downloads/wpdb.sql wpdb:/opt/
+mysql -u root -p123456 wp < /opt/wpdb.sql
+```
+
+### WordPress
+
+Just copy the whole WordPress installation instance to the container, and then you will get your WordPress well configured.
+
+Since the file is huge, please download the instance named `html.zip` on [Release Page](https://github.com/UOA-CS732-SE750-Students-2023/cs732-se75-assignment-ipangbo/releases).
+
+After downloading and decompression, you can copy this instance to the container. Note that you should delete the original installation:
+
+```bash
+docker exec wp rm -r /var/www/html
+docker cp ~/Downloads/html/ wp:/var/www/
+```
+
+## Test the installation
+
+You can open `localhost:38099` on your browser. Once you see the articles with the plain default theme, you successfully installed the backend on your machine.
+
+
+
+
+## Deprecated
+
+
 
 Open http://localhost:38099 in your browser, and set the basic information of the blog and administrator account.
 
