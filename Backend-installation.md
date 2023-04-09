@@ -34,21 +34,65 @@ For example:
 
 ```bash
 docker cp ~/Downloads/wpdb.sql wpdb:/opt/
+docker exec -it wpdb /bin/bash
 mysql -u root -p123456 wp < /opt/wpdb.sql
 ```
 
 ### WordPress
 
-Just copy the whole WordPress installation instance to the container, and then you will get your WordPress well configured.
+We must config every plugins and php files manually:
 
-Since the file is huge, please download the instance named `html.zip` on [Release Page](https://github.com/UOA-CS732-SE750-Students-2023/cs732-se75-assignment-ipangbo/releases).
+#### `functions.php`
 
-After downloading and decompression, you can copy this instance to the container. Note that you should delete the original installation:
+First, we need to add several customized endpoints in the WordPress `functions.php` file. Enter the container, install an text editor and create this file:
+
 
 ```bash
-docker exec wp rm -r /var/www/html
-docker cp ~/Downloads/html/ wp:/var/www/
+docker exec -it wp /bin/bash
+apt update
+apt install vim
+cd /var/www/html/wp-content/themes/twentytwentythree
+vim functions.php
 ```
+
+Then paste:
+```php
+<?php
+function get_total_posts() {
+    $count_posts = wp_count_posts();
+    $published_posts = $count_posts->publish;
+    return new WP_REST_Response($published_posts, 200);
+}
+
+add_action('rest_api_init', function () {
+    register_rest_route('custom/v1', '/total-posts', array(
+        'methods' => 'GET',
+        'callback' => 'get_total_posts',
+    ));
+});
+add_filter('rest_allow_anonymous_comments', '__return_true');
+```
+
+
+#### Plugins
+
+Access `localhost:38099/wp-admin`, then use `ipangbo` and `123456` to log in.
+
+Click "Plugins" on the sidebar then click "Add New".
+
+Search these plugins and install them:
+
+- Custom Post Type UI
+- Featured Image from URL (FIFU)
+
+After installation, click the "CPT UI" button on the sidebar, then click "Import/Export Post Types". Import the configuration below:
+
+```json
+{"lite_blog":{"name":"lite_blog","label":"Lite Blog","singular_label":"LBlog","description":"","public":"true","publicly_queryable":"true","show_ui":"true","show_in_nav_menus":"true","delete_with_user":"false","show_in_rest":"true","rest_base":"lite-blog","rest_controller_class":"","rest_namespace":"","has_archive":"false","has_archive_string":"","exclude_from_search":"false","capability_type":"post","hierarchical":"false","can_export":"false","rewrite":"true","rewrite_slug":"","rewrite_withfront":"true","query_var":"true","query_var_slug":"","menu_position":"","show_in_menu":"true","show_in_menu_string":"","menu_icon":"dashicons-format-status","register_meta_box_cb":null,"supports":["editor"],"taxonomies":[],"labels":{"menu_name":"","all_items":"","add_new":"","add_new_item":"","edit_item":"","new_item":"","view_item":"","view_items":"","search_items":"","not_found":"","not_found_in_trash":"","parent_item_colon":"","featured_image":"","set_featured_image":"","remove_featured_image":"","use_featured_image":"","archives":"","insert_into_item":"","uploaded_to_this_item":"","filter_items_list":"","items_list_navigation":"","items_list":"","attributes":"","name_admin_bar":"","item_published":"","item_published_privately":"","item_reverted_to_draft":"","item_scheduled":"","item_updated":""},"custom_supports":"","enter_title_here":""}}
+```
+
+
+When you go back to the homepage and see all pictures are correctly rendered, the backend is done!
 
 ## Test the installation
 
