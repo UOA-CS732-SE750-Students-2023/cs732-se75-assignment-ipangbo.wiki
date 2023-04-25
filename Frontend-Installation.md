@@ -35,6 +35,16 @@ Here is the detailed configuration references:
 
 ## 🚀 Deployment
 
+### Run the development server
+
+You can run the code below to start the development server after you have changed the directory to the root of the project:
+
+```
+npm dev run
+```
+
+### Build and run
+
 This is a Nuxt SSR (Server Side Rendering) application, so you should run a nitro server when you are deploying.
 
 To generate built code and boot entry, run:
